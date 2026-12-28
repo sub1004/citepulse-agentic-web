@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CitePulse AEO — Free AI Search Visibility Checker & Auto-Fix Code Generator</title>
+  <meta name="description" content="Free AI Search Visibility (AEO / GEO) auditor for ChatGPT Search, Perplexity, Claude, and Google AI Overviews. Check 11 AI bots, llms.txt & Schema.org JSON-LD in 10 seconds." />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "CitePulse AEO",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "description": "Free AI Search Visibility (AEO / GEO) auditor for ChatGPT Search, Perplexity, Claude, and Google AI Overviews with one-time auto-generated optimization code packs.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is AEO (Answer Engine Optimization)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Answer Engine Optimization (AEO / GEO) optimizes your website's crawler rules (OAI-SearchBot, PerplexityBot, Claude-SearchBot), Schema.org JSON-LD, /llms.txt, and non-JS semantic HTML so AI engines cite your brand directly in live answers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is CitePulse AEO free to run?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The 5-pillar AEO score, 11-bot AI crawler matrix, competitor comparison, RAG citation simulator, and embeddable live score badge are 100% free. Optional one-time payment unlocks the complete 4-file tailored production code pack with no subscription."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <a href="/" class="brand" id="brandHomeLink">
+        <span class="brand-logo">⚡</span>
+        <span class="brand-text">CitePulse <span class="brand-badge-aeo">AEO</span></span>
+      </a>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-view="audit" data-i18n="nav.audit">Live AEO Auditor</button>
+        <button class="nav-tab" data-view="compare" data-i18n="nav.compare">Compare Domains</button>
+        <a href="/directory" class="nav-tab" style="text-decoration:none">
+          <span data-i18n="nav.directory">AEO Directory</span>
+          <span id="indexedCountBadge" class="nav-count">0</span>
+        </a>
+      </nav>
+
+      <div class="topbar-controls">
+        <button id="langToggle" class="chip-btn" title="Switch Language">🇺🇸 EN · KO</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== VIEW 1: LIVE AEO AUDIT STUDIO ==================== -->
+    <section id="view-audit" class="view-section active">
+      <div class="hero-card no-print">
+        <div class="hero-eyebrow" data-i18n="hero.eyebrow">FREE AI SEARCH VISIBILITY (AEO · GEO) AUDITOR</div>
+        <h1 class="hero-title" data-i18n="hero.title">Get Your Brand Cited by ChatGPT, Perplexity & Claude</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Enter any URL to check 11 AI search/training crawlers, Schema.org JSON-LD, /llms.txt, and non-JS RAG citability in 10 seconds — no signup, no subscription required.
+        </p>
+
+        <form id="auditForm" class="audit-form">
+          <div class="audit-input-row">
+            <input
+              type="text"
+              id="auditUrlInput"
+              class="url-input"
+              placeholder="Enter domain or URL (e.g. https://stripe.com)..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" id="auditSubmitBtn" class="primary-btn">
+              <span id="auditBtnText" data-i18n="hero.cta">Run Free AEO Audit</span>
+            </button>
+          </div>
+
+          <div class="audit-QuickRow">
+            <div class="preset-group">
+              <span class="preset-label" data-i18n="hero.presets">1-Click Live Examples:</span>
+              <button type="button" class="preset-pill" data-url="https://stripe.com">stripe.com</button>
+              <button type="button" class="preset-pill" data-url="https://llmstxt.org">llmstxt.org</button>
+              <button type="button" class="preset-pill" data-url="https://example.com">example.com</button>
+              <button type="button" class="preset-pill" data-url="https://news.ycombinator.com">news.ycombinator.com</button>
+            </div>
+            <button type="button" id="toggleRawHtmlBtn" class="text-link-btn" data-i18n="hero.pasteHtmlToggle">
+              + Paste Raw HTML (Staging / WAF Bypass)
+            </button>
+          </div>
+
+          <div id="rawHtmlDrawer" class="raw-html-drawer hidden">
+            <label for="rawHtmlInput" class="field-label" data-i18n="hero.pasteHtmlLabel">
+              Paste pre-publish staging HTML or source behind Cloudflare WAF:
+            </label>
+            <textarea
+              id="rawHtmlInput"
+              rows="5"
+              class="code-textarea"
+              placeholder="<!DOCTYPE html><html><head><title>My Site</title>...</head><body>...</body></html>"
+            ></textarea>
+          </div>
+        </form>
+
+        <div id="recentAuditsBar" class="recent-bar hidden">
+          <span class="preset-label" data-i18n="hero.recent">Recently Indexed Domains:</span>
+          <div id="recentAuditsList" class="recent-pills"></div>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div id="auditLoading" class="loading-card hidden no-print">
+        <div class="spinner"></div>
+        <h3 data-i18n="loading.title">Scanning Live URL & AI Crawler Governance...</h3>
+        <p class="muted" data-i18n="loading.desc">Fetching HTML, /robots.txt, /llms.txt, /sitemap.xml, and Schema.org entity graphs in parallel.</p>
+      </div>
+
+      <!-- Error -->
+      <div id="auditError" class="alert-error hidden no-print"></div>
+
+      <!-- Empty State Value Highlights -->
+      <div id="emptyStateFeatures" class="feature-grid no-print">
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3 data-i18n="feat1.title">Search Citation Bots vs. Training Scrapers</h3>
+          <p data-i18n="feat1.desc">Audit 11 AI bots (OAI-SearchBot, PerplexityBot, Claude-SearchBot vs. GPTBot, CCBot) so you capture live AI referral traffic without exposing IP.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧬</div>
+          <h3 data-i18n="feat2.title">4-File Tailored Fix Pack (One-Time Unlock)</h3>
+          <p data-i18n="feat2.desc">Auto-synthesizes production-ready robots.txt, llms.txt v2, Schema.org JSON-LD, and RAG Direct-Answer Capsule HTML — pay once per domain, zero subscription.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏅</div>
+          <h3 data-i18n="feat3.title">Free Public Score Page & Live SVG Badge</h3>
+          <p data-i18n="feat3.desc">Every audited domain gets a permanent /score/domain benchmark page and an auto-updating SVG badge for your footer or GitHub README.</p>
+        </div>
+      </div>
+
+      <!-- ==================== FULL REPORT CONTAINER ==================== -->
+      <div id="reportContainer" class="report-container hidden">
+        <div class="report-toolbar no-print">
+          <div class="report-meta-left">
+            <span class="audited-domain-tag" id="rptDomainBadge">example.com</span>
+            <span class="muted small" id="rptTimestamp"></span>
+          </div>
+          <div class="report-actions">
+            <a id="openScorePageLink" href="#" class="secondary-btn small-btn" style="text-decoration:none" data-i18n="report.scorePage">🌐 Public Score Page</a>
+            <button type="button" id="shareReportBtn" class="secondary-btn small-btn" data-i18n="report.copyLink">🔗 Copy Link</button>
+            <button type="button" id="printReportBtn" class="secondary-btn small-btn" data-i18n="report.printPdf">🖨️ Print PDF</button>
+          </div>
+        </div>
+
+        <!-- Executive Summary Grid -->
+        <div class="exec-grid">
+          <div class="card score-hero-card">
+            <div class="score-gauge-wrap">
+              <svg class="score-ring" viewBox="0 0 140 140">
+                <circle class="ring-bg" cx="70" cy="70" r="58"></circle>
+                <circle id="scoreRingArc" class="ring-fg" cx="70" cy="70" r="58" stroke-dasharray="364.4" stroke-dashoffset="364.4"></circle>
+              </svg>
+              <div class="score-center">
+                <div id="overallScoreNum" class="score-number">0</div>
+                <div class="score-max">/ 100</div>
+              </div>
+            </div>
+            <div class="score-details">
+              <div class="grade-row">
+                <span data-i18n="report.overallLabel">Overall AEO Readiness</span>
+                <span id="overallGradeBadge" class="grade-badge">B</span>
+              </div>
+              <div id="projectedLiftBox" class="lift-banner"></div>
+              <div id="technicalQuickStats" class="tech-mini-stats"></div>
+            </div>
+          </div>
+
+          <div class="card engines-card">
+            <h3 class="card-title" data-i18n="report.engineReadiness">Citation Readiness by AI Answer Engine</h3>
+            <div id="engineBarsContainer" class="engine-bars"></div>
+          </div>
+        </div>
+
+        <!-- Priority Action Roadmap -->
+        <div class="card roadmap-card">
+          <h3 class="card-title" data-i18n="report.roadmapTitle">🚀 Priority Score-Lift Action Roadmap</h3>
+          <p class="muted small" style="margin-bottom:14px" data-i18n="report.roadmapSub">Fix your highest-impact citation bottlenecks first using the auto-generated code pack below.</p>
+          <div id="roadmapList" class="roadmap-list"></div>
+        </div>
+
+        <!-- Auto-Fix 4-File Code Studio (Self-Serve One-Time Paywall) -->
+        <div id="codeStudioCard" class="card code-studio-card no-print">
+          <div class="card-header-flex">
+            <div>
+              <h3 class="card-title" data-i18n="studio.title">🛠️ Ready-to-Deploy 4-File AEO Fix Pack</h3>
+              <p class="muted small" data-i18n="studio.sub">Auto-synthesized from your crawled page metadata, headings, and links. Pay once per domain — zero subscription.</p>
+            </div>
+            <span id="packStatusBadge" class="likelihood-badge like-medium">🔒 PREVIEW</span>
+          </div>
+
+          <div class="code-tabs">
+            <button type="button" class="code-tab active" data-codetab="robots">1. /robots.txt</button>
+            <button type="button" class="code-tab" data-codetab="llms">2. /llms.txt (v2)</button>
+            <button type="button" class="code-tab" data-codetab="jsonld">3. Schema.org JSON-LD</button>
+            <button type="button" class="code-tab" data-codetab="capsule">4. RAG Answer Capsule HTML</button>
+          </div>
+
+          <div id="robotsPolicyBar" class="policy-subbar">
+            <span class="small strong" data-i18n="studio.robotsPolicy">Crawler Policy:</span>
+            <label class="radio-chip">
+              <input type="radio" name="robotsMode" value="balanced" checked />
+              <span data-i18n="studio.modeBalanced">Recommended: AI Search ON / Training OFF</span>
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="robotsMode" value="max" />
+              <span data-i18n="studio.modeMax">Max Visibility: Search + Model Memory ON</span>
+            </label>
+          </div>
+
+          <div class="code-instruction-bar">
+            <span id="codeInstallHint" class="small muted"></span>
+            <div id="unlockedActionBtns" class="code-btn-group hidden">
+              <button type="button" id="copyCodeBtn" class="secondary-btn small-btn" data-i18n="studio.copy">📋 Copy File</button>
+              <button type="button" id="downloadSingleFileBtn" class="secondary-btn small-btn" data-i18n="studio.downloadFile">⬇️ Save File</button>
+              <a id="downloadBundleLink" href="#" class="primary-btn small-btn" data-i18n="report.downloadBundle">📦 Download All 4 Files (.md)</a>
+            </div>
+          </div>
+
+          <pre class="code-pre"><code id="generatedCodeViewer"></code></pre>
+
+          <!-- Paywall Box (Shown while packUnlocked === false) -->
+          <div id="studioPaywallBox" class="paywall-box">
+            <div>
+              <strong id="paywallHeadline">🔓 Unlock Complete 4-File Production Fix Pack</strong>
+              <p class="muted small" style="margin-top:5px" data-i18n="paywall.desc">
+                Get full untruncated robots.txt (2 policies), llms.txt v2, Organization + Speakable + FAQPage JSON-LD, and RAG Answer Capsule HTML. Instant download, one-time payment, no account needed.
+              </p>
+            </div>
+            <div class="paywall-cta-col">
+              <input type="email" id="unlockEmailInput" class="url-input small-input" placeholder="Receipt email (optional)" />
+              <button type="button" id="unlockPackBtn" class="primary-btn full-width">Unlock Full Pack — $14 One-Time</button>
+              <span id="paywallGatewayNote" class="muted" style="font-size:0.75rem;text-align:center"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live SVG Badge Embed Card (Viral Backlink Loop) -->
+        <div class="card no-print">
+          <div class="card-header-flex">
+            <div>
+              <h3 class="card-title" data-i18n="badge.title">🏅 Embed Free Live AEO Score Badge</h3>
+              <p class="muted small" data-i18n="badge.sub">Add this dynamic SVG badge to your website footer or GitHub README. Updates automatically on every re-scan.</p>
+            </div>
+            <img id="liveBadgeImg" src="" alt="AEO Score Badge" height="28" />
+          </div>
+          <div class="sim-two-col">
+            <div>
+              <label class="field-label">HTML Embed</label>
+              <div style="display:flex;gap:8px">
+                <input type="text" readonly id="spaBadgeHtml" class="url-input small-input" />
+                <button type="button" id="copyBadgeHtmlBtn" class="secondary-btn small-btn">Copy</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Markdown / README</label>
+              <div style="display:flex;gap:8px">
+                <input type="text" readonly id="spaBadgeMd" class="url-input small-input" />
+                <button type="button" id="copyBadgeMdBtn" class="secondary-btn small-btn">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Recommended Partner Tools (Passive Affiliates) -->
+        <div id="affiliateSectionCard" class="card no-print hidden">
+          <div class="card-header-flex">
+            <div>
+              <h3 class="card-title" data-i18n="aff.title">⚡ Recommended Infrastructure for Detected Bottlenecks</h3>
+              <p class="muted small" data-i18n="aff.sub">Automatically matched to your audit gaps (Partner links).</p>
+            </div>
+          </div>
+          <div id="affiliateCardsGrid" class="feature-grid" style="margin-top:8px"></div>
+        </div>
+
+        <!-- AI Answer & Citation Simulator -->
+        <div class="card simulator-card">
+          <div class="card-header-flex">
+            <div>
+              <h3 class="card-title" data-i18n="sim.title">🧠 AI Answer & Citation Simulator (Non-JS RAG View)</h3>
+              <p class="muted small" data-i18n="sim.sub">Simulates what non-JS AI retrievers extract from your raw HTML and flags missing entity facts.</p>
+            </div>
+            <span id="simLikelihoodBadge" class="likelihood-badge">MEDIUM</span>
+          </div>
+
+          <div class="sim-query-bar no-print">
+            <input type="text" id="simQueryInput" class="url-input small-input" placeholder="Test a user prompt..." />
+            <button type="button" id="runSimBtn" class="secondary-btn" data-i18n="sim.runBtn">Re-run Simulation</button>
+          </div>
+
+          <div class="sim-output-box">
+            <div class="sim-label" data-i18n="sim.predictedAnswer">Simulated AI Answer & Source Attribution:</div>
+            <div id="simAnswerText" class="sim-answer-body"></div>
+          </div>
+
+          <div class="sim-two-col">
+            <div>
+              <h4 class="sub-heading" data-i18n="sim.blindSpots">Detected Citation Blind Spots</h4>
+              <ul id="simBlindSpotsList" class="bullet-list"></ul>
+            </div>
+            <div>
+              <h4 class="sub-heading" data-i18n="sim.rawPreview">Raw Non-JS Text Seen by AI Crawlers</h4>
+              <div id="rawRagSnippetBox" class="raw-snippet-box"></div>
+            </div>
+          </div>
+
+          <details class="byok-details no-print">
+            <summary data-i18n="sim.byokTitle">🔑 (Optional) Test Live LLM Response with Your Own OpenAI / Gemini Key</summary>
+            <div class="byok-row">
+              <select id="byokProvider" class="select-input">
+                <option value="openai">OpenAI (gpt-4o-mini)</option>
+                <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+              </select>
+              <input type="password" id="byokApiKey" class="url-input small-input" placeholder="API Key (never stored on server)" />
+              <button type="button" id="runLiveLlmBtn" class="primary-btn small-btn" data-i18n="sim.byokRun">Query Live LLM</button>
+            </div>
+            <div id="liveLlmResultBox" class="sim-output-box hidden"></div>
+          </details>
+        </div>
+
+        <!-- 11-Bot AI Crawler Matrix -->
+        <div class="card matrix-card">
+          <h3 class="card-title" data-i18n="matrix.title">🕷️ 2026 AI Crawler Access Matrix (11 Bots Evaluated)</h3>
+          <div class="matrix-columns">
+            <div>
+              <h4 class="sub-heading text-emerald" data-i18n="matrix.searchGroup">Live AI Search & Referral Bots (Keep Allowed)</h4>
+              <div id="searchBotsTable" class="bot-list"></div>
+            </div>
+            <div>
+              <h4 class="sub-heading text-amber" data-i18n="matrix.trainingGroup">Foundation Model Pretraining Bots (Policy Choice)</h4>
+              <div id="trainingBotsTable" class="bot-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Pillar Breakdown -->
+        <div class="card pillars-card">
+          <h3 class="card-title" data-i18n="pillars.title">📊 5-Pillar Deep Diagnostic Breakdown</h3>
+          <div id="pillarsAccordion" class="pillars-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: COMPETITOR BATTLECARD ==================== -->
+    <section id="view-compare" class="view-section hidden">
+      <div class="card">
+        <div class="hero-eyebrow" data-i18n="comp.eyebrow">HEAD-TO-HEAD BENCHMARK</div>
+        <h2 data-i18n="comp.title">⚔️ Domain vs. Competitor AEO Battlecard</h2>
+        <p class="muted" data-i18n="comp.sub">Crawl two live URLs side-by-side to reveal who wins citations across ChatGPT, Perplexity, Claude, and Google AI Overviews.</p>
+
+        <form id="compareForm" class="compare-form">
+          <div class="compare-inputs">
+            <div>
+              <label class="field-label" data-i18n="comp.yourUrl">Your Website URL</label>
+              <input type="text" id="compYourUrl" class="url-input" placeholder="https://example.com" required />
+            </div>
+            <div class="vs-circle">VS</div>
+            <div>
+              <label class="field-label" data-i18n="comp.compUrl">Competitor Website URL</label>
+              <input type="text" id="compTargetUrl" class="url-input" placeholder="https://stripe.com" required />
+            </div>
+          </div>
+          <button type="submit" id="compareSubmitBtn" class="primary-btn" data-i18n="comp.runBtn">Run Head-to-Head Comparison</button>
+        </form>
+
+        <div id="compareLoading" class="loading-card hidden">
+          <div class="spinner"></div>
+          <p data-i18n="comp.loading">Crawling both domains in parallel and computing citation gaps...</p>
+        </div>
+
+        <div id="compareResultBox" class="compare-results hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container small muted" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>⚡ CitePulse AEO — Automated AI Search Visibility Index & Auto-Fix Engine</span>
+      <div style="display:flex;gap:14px">
+        <a href="/directory" class="muted">Directory</a>
+        <a href="/llms.txt" class="muted">llms.txt</a>
+        <a href="/robots.txt" class="muted">robots.txt</a>
+        <a href="/sitemap.xml" class="muted">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

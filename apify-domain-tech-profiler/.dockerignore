@@ -1,0 +1,9 @@
+node_modules
+storage
+apify_storage
+test
+.git
+.env
+*.log
+.DS_Store
+Thumbs.db

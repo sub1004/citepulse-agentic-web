@@ -1,0 +1,30 @@
+{
+  "name": "domain-tech-profiler",
+  "version": "1.0.0",
+  "description": "B2B Domain Tech Stack, DNS/SPF/DMARC, SSL & Sales Lead Profiler MCP — Apify Store Pay-Per-Event Actor",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings src/main.js",
+    "test": "node --no-warnings --test test/profiler.test.js"
+  },
+  "keywords": [
+    "apify-actor",
+    "b2b-lead-enrichment",
+    "tech-stack-detector",
+    "wappalyzer-alternative",
+    "builtwith-alternative",
+    "dns-spf-dmarc",
+    "ssl-checker",
+    "sales-intelligence",
+    "ai-sdr",
+    "mcp-tool"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "apify": "^3.2.6",
+    "node-html-parser": "^9.0.23"
+  }
+}

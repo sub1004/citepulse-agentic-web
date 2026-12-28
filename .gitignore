@@ -1,0 +1,17 @@
+node_modules/
+apify-actor/node_modules/
+apify-actor/storage/
+apify-llms-txt-generator/node_modules/
+apify-llms-txt-generator/storage/
+apify-domain-tech-profiler/node_modules/
+apify-domain-tech-profiler/storage/
+.env
+.env.*
+!.env.example
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.db
+*.log
+.DS_Store
+Thumbs.db

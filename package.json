@@ -1,0 +1,30 @@
+{
+  "name": "citepulse-agentic-web",
+  "version": "2.0.0",
+  "description": "CitePulse: Autonomous Agentic Web Readiness & AEO Suite — 7-Signal Analyzer, Non-Destructive Remediation Compiler (robots.txt, llms.txt v2, Schema.org JSON-LD, RAG Capsules) & 3 Apify Cloud Micro-Actors",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "dev": "node --watch --no-warnings src/server.js",
+    "seed": "node --no-warnings src/batch-seeder.js",
+    "test": "node --no-warnings --test test/aeo-engine.test.js",
+    "install:actors": "npm --prefix apify-actor install && npm --prefix apify-llms-txt-generator install && npm --prefix apify-domain-tech-profiler install",
+    "test:all": "npm test && npm --prefix apify-actor test && npm --prefix apify-llms-txt-generator test && npm --prefix apify-domain-tech-profiler test"
+  },
+  "keywords": [
+    "agentic-web",
+    "aeo",
+    "geo",
+    "llms-txt",
+    "json-ld",
+    "rfc-9309",
+    "mcp",
+    "apify",
+    "rag-readiness",
+    "open-web"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "node-html-parser": "^9.0.23"
+  }
+}

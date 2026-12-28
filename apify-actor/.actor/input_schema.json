@@ -1,0 +1,112 @@
+{
+  "title": "Client audit and citation monitoring",
+  "description": "Get a branded PDF and change log. Technical checks run without an API key. Optional live queries use your OpenAI account.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target URLs or Domains (up to 500)",
+      "type": "array",
+      "description": "List of website URLs or bare domains to audit (e.g., 'stripe.com', 'https://linear.app/pricing'). Duplicate URLs are automatically normalized and deduplicated.",
+      "editor": "stringList",
+      "prefill": [
+        "https://stripe.com/"
+      ],
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "type": "string"
+      }
+    },
+    "includeFixPack": {
+      "title": "Generate Auto-Fix Code Pack (robots.txt + llms.txt + JSON-LD + Answer Capsule)",
+      "type": "boolean",
+      "description": "Download proposed files and review before merging with your existing rules.",
+      "default": true
+    },
+    "competitorUrl": {
+      "title": "Competitor URL for Battlecard Diff (Optional)",
+      "type": "string",
+      "description": "Optional reference competitor domain or URL (e.g., 'https://paddle.com'). Crawled once and compared against every target URL to compute score deltas, per-engine gaps, and overtake priorities.",
+      "editor": "textfield"
+    },
+    "concurrency": {
+      "title": "Parallel Audit Concurrency",
+      "type": "integer",
+      "description": "Number of URLs audited simultaneously (1 to 10). Default 4 balances fast batch throughput with low 256-512 MB memory footprint.",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 4
+    },
+    "sampleQuery": {
+      "title": "Sample Buyer Query for RAG Simulation (Optional)",
+      "type": "string",
+      "description": "Optional natural-language buyer prompt (e.g., 'What is the best billing platform for SaaS startups?') used to simulate how AI Answer Engines extract and cite facts from each page.",
+      "editor": "textfield"
+    },
+    "agencyName": {
+      "title": "Agency name",
+      "description": "Printed on each page of the client report.",
+      "type": "string",
+      "editor": "textfield",
+      "maxLength": 64,
+      "sectionCaption": "Client PDF and change tracking"
+    },
+    "clientName": {
+      "title": "Client brand",
+      "description": "Exact phrase to count in answers. Also printed in the PDF.",
+      "type": "string",
+      "editor": "textfield",
+      "maxLength": 70
+    },
+    "logoBase64": {
+      "title": "Agency logo (optional)",
+      "description": "Paste a base64 PNG or JPEG data URL. Up to 256 KB and 1200 pixels per side.",
+      "type": "string",
+      "editor": "textarea",
+      "maxLength": 350000
+    },
+    "projectId": {
+      "title": "Project ID for repeat audits",
+      "description": "Optional. Reuse a unique ID per client to compare prior runs. Saves scores, dates, bot names and flags in a named Apify store. Leave blank for a one-off report.",
+      "type": "string",
+      "editor": "textfield",
+      "maxLength": 80
+    },
+    "liveSearch": {
+      "title": "Run live OpenAI web searches (separate charges)",
+      "type": "boolean",
+      "default": false,
+      "description": "Send only your search questions to OpenAI. One request per unique question per run. OpenAI bills your key separately from the Apify run limit.",
+      "sectionCaption": "Optional live citation evidence"
+    },
+    "searchQueries": {
+      "type": "array",
+      "title": "Search queries",
+      "description": "Up to five buyer questions, 300 characters each. Use neutral questions without your brand name.",
+      "editor": "stringList",
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "competitorName": {
+      "title": "Competing brand",
+      "description": "Exact competitor name to count. Set the competitor URL above for domain citations.",
+      "type": "string",
+      "editor": "textfield",
+      "maxLength": 70
+    },
+    "openaiApiKey": {
+      "type": "string",
+      "title": "OpenAI API key (encrypted)",
+      "description": "Only needed for live search. Use a restricted key that can create Responses.",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}

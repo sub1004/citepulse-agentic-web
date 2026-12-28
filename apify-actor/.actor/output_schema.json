@@ -1,0 +1,37 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Client deliverables",
+  "description": "PDF, changes, live evidence and implementation files.",
+  "properties": {
+    "clientReport": {
+      "title": "Client PDF (successful audits)",
+      "type": "string",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/CLIENT_REPORT.pdf"
+    },
+    "changes": {
+      "title": "Prior audit comparison and alerts",
+      "type": "string",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/CHANGES.json"
+    },
+    "sources": {
+      "title": "Search answers, status and sources",
+      "type": "string",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SEARCH_EVIDENCE.json"
+    },
+    "scorecardDataset": {
+      "type": "string",
+      "title": "AEO Scorecard Dataset (CSV / JSON / Excel)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "executiveSummaryMd": {
+      "type": "string",
+      "title": "Executive Summary Report (OUTPUT_SUMMARY.md)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT_SUMMARY.md"
+    },
+    "fixPackZipBundle": {
+      "type": "string",
+      "title": "Deployable AEO Fix Pack Archive (AEO_FIX_PACK_BUNDLE.zip)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/AEO_FIX_PACK_BUNDLE.zip"
+    }
+  }
+}

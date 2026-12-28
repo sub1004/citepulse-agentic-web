@@ -1,0 +1,356 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "hostname": {
+        "type": "string",
+        "title": "Hostname",
+        "description": "Audited website domain name."
+      },
+      "url": {
+        "type": "string",
+        "title": "Final URL",
+        "description": "Resolved canonical/final URL audited after redirects."
+      },
+      "status": {
+        "type": "string",
+        "title": "Audit Status",
+        "description": "Execution status for this URL ('succeeded' or 'error')."
+      },
+      "overallScore": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Overall AEO Score (0-100)",
+        "description": "Composite 5-pillar AI Search & Citation Readiness score."
+      },
+      "grade": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Grade",
+        "description": "Letter tier from S (90+) down to F (<38)."
+      },
+      "projectedScoreAfterFixes": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Projected Score After Fixes",
+        "description": "Estimated AEO score after deploying the generated Fix Pack."
+      },
+      "chatgptScore": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "ChatGPT Search Score",
+        "description": "Readiness for OpenAI OAI-SearchBot & ChatGPT-User citations."
+      },
+      "perplexityScore": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Perplexity Score",
+        "description": "Readiness for PerplexityBot numbered source citations."
+      },
+      "claudeScore": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Claude Search Score",
+        "description": "Readiness for Anthropic Claude-SearchBot citations."
+      },
+      "googleAioScore": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Google AI Overviews Score",
+        "description": "Readiness for Googlebot & Schema.org AI Overviews synthesis."
+      },
+      "llmsTxtExists": {
+        "type": "boolean",
+        "title": "llms.txt Live",
+        "description": "Whether a valid non-HTML /llms.txt Markdown map exists at the domain root."
+      },
+      "blockedSearchBots": {
+        "type": "array",
+        "title": "Blocked Critical Search Bots",
+        "description": "Critical AI search citation crawlers blocked by robots.txt.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "topFix": {
+        "type": "string",
+        "title": "Top Priority Fix",
+        "description": "Highest-impact recoverable point opportunity identified."
+      },
+      "competitorDelta": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Score vs Competitor",
+        "description": "Overall AEO score difference vs competitorUrl when provided."
+      },
+      "ragCitationLikelihood": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "RAG Citation Likelihood",
+        "description": "Simulated citation probability ('high', 'medium', or 'low')."
+      },
+      "generatedPack": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Auto-Fix Code Pack",
+        "description": "Generated robots.txt, llms.txt, JSON-LD Schema, and HTML Answer Capsule."
+      },
+      "previousScore": {
+        "title": "Previous score",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "scoreChange": {
+        "title": "Score change",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "regressions": {
+        "title": "Alerts",
+        "type": "array"
+      },
+      "newBlocks": {
+        "title": "New blocks",
+        "type": "array"
+      },
+      "clearedBlocks": {
+        "title": "Unblocked",
+        "type": "array"
+      },
+      "searchesChecked": {
+        "title": "Completed queries",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "citedAnswers": {
+        "title": "Cited answers",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "citationChange": {
+        "title": "Citation change",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "competitorCitedAnswers": {
+        "title": "Rival citations",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "clientMentions": {
+        "title": "Brand mentions",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "competitorMentions": {
+        "title": "Rival mentions",
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "AEO Scorecard Overview",
+      "description": "Heuristic scores for technical checks. Live search results have their own view.",
+      "transformation": {
+        "fields": [
+          "hostname",
+          "overallScore",
+          "grade",
+          "projectedScoreAfterFixes",
+          "chatgptScore",
+          "perplexityScore",
+          "claudeScore",
+          "googleAioScore",
+          "llmsTxtExists",
+          "blockedSearchBots",
+          "topFix"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "hostname": {
+            "label": "Domain"
+          },
+          "overallScore": {
+            "label": "AEO Score"
+          },
+          "grade": {
+            "label": "Grade"
+          },
+          "projectedScoreAfterFixes": {
+            "label": "Score After Fixes"
+          },
+          "chatgptScore": {
+            "label": "ChatGPT"
+          },
+          "perplexityScore": {
+            "label": "Perplexity"
+          },
+          "claudeScore": {
+            "label": "Claude"
+          },
+          "googleAioScore": {
+            "label": "Google AIO"
+          },
+          "llmsTxtExists": {
+            "label": "llms.txt"
+          },
+          "blockedSearchBots": {
+            "label": "Blocked AI Bots"
+          },
+          "topFix": {
+            "label": "#1 Priority Fix"
+          }
+        }
+      }
+    },
+    "competitive": {
+      "title": "URL & Competitive Benchmark",
+      "transformation": {
+        "fields": [
+          "url",
+          "status",
+          "overallScore",
+          "projectedScoreAfterFixes",
+          "competitorDelta",
+          "ragCitationLikelihood",
+          "topFix"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "Audited URL"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "overallScore": {
+            "label": "AEO Score"
+          },
+          "projectedScoreAfterFixes": {
+            "label": "Projected Score"
+          },
+          "competitorDelta": {
+            "label": "vs Competitor"
+          },
+          "ragCitationLikelihood": {
+            "label": "RAG Likelihood"
+          },
+          "topFix": {
+            "label": "Top Action"
+          }
+        }
+      }
+    },
+    "monitoring": {
+      "title": "Client changes and live citations",
+      "transformation": {
+        "fields": [
+          "url",
+          "status",
+          "overallScore",
+          "previousScore",
+          "scoreChange",
+          "regressions",
+          "newBlocks",
+          "clearedBlocks",
+          "searchesChecked",
+          "citedAnswers",
+          "citationChange",
+          "competitorCitedAnswers",
+          "clientMentions",
+          "competitorMentions"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "Page"
+          },
+          "status": {
+            "label": "Status"
+          },
+          "overallScore": {
+            "label": "Score"
+          },
+          "previousScore": {
+            "label": "Previous score"
+          },
+          "scoreChange": {
+            "label": "Score change"
+          },
+          "regressions": {
+            "label": "Alerts"
+          },
+          "newBlocks": {
+            "label": "New blocks"
+          },
+          "clearedBlocks": {
+            "label": "Unblocked"
+          },
+          "searchesChecked": {
+            "label": "Completed queries"
+          },
+          "citedAnswers": {
+            "label": "Cited answers"
+          },
+          "citationChange": {
+            "label": "Citation change"
+          },
+          "competitorCitedAnswers": {
+            "label": "Rival citations"
+          },
+          "clientMentions": {
+            "label": "Brand mentions"
+          },
+          "competitorMentions": {
+            "label": "Rival mentions"
+          }
+        }
+      }
+    }
+  }
+}

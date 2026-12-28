@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "citepulse-aeo",
+  "title": "AEO Audit | Branded PDF & AI Citation Tracker",
+  "description": "Give SEO clients a branded PDF, a prioritized list of fixes and a change report. Track crawler blocks and competitor gaps across 500 URLs. Optional OpenAI web search checks real citations with your own key. Ten successful URLs cost $0.51 plus any OpenAI usage.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

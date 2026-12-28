@@ -1,0 +1,19 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "creatorRevenueSharePct": 80,
+  "recommendedStoreEvents": [
+    {
+      "eventName": "actor-start",
+      "eventTitle": "Actor Run Initialization",
+      "eventDescription": "One-time boot fee per batch run (covers container spin-up and optional reference competitor crawl).",
+      "eventPriceUsd": 0.01
+    },
+    {
+      "eventName": "domain-audited",
+      "eventTitle": "URL / Domain AEO Visibility Audit",
+      "eventDescription": "Charged once per successfully crawled and scored URL (5-pillar AEO score, 11-bot RFC 9309 matrix, ChatGPT/Perplexity/Claude/Google AIO sub-scores, and RAG citation simulation). Never charged on unreachable/failed URLs.",
+      "eventPriceUsd": 0.05
+    }
+  ]
+}

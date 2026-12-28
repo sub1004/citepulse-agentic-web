@@ -1,0 +1,258 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": "string",
+        "title": "Domain",
+        "description": "Normalized target domain name."
+      },
+      "url": {
+        "type": "string",
+        "title": "Resolved URL",
+        "description": "Canonical homepage URL after following public redirects."
+      },
+      "status": {
+        "type": "string",
+        "title": "Status",
+        "description": "Enrichment execution status ('succeeded' or 'error')."
+      },
+      "companyName": {
+        "type": ["string", "null"],
+        "title": "Company Name",
+        "description": "Detected brand or organization name extracted from structured metadata and homepage title."
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Company Description",
+        "description": "Concise homepage meta/OpenGraph summary for SDR personalization."
+      },
+      "detectedTechnologies": {
+        "type": "array",
+        "title": "Detected Technologies",
+        "description": "Flat list of detected CMS, frontend, cloud/CDN, analytics, CRM/chat, payment, email, and ATS technologies.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "technologiesByCategory": {
+        "type": ["object", "null"],
+        "title": "Technologies by Category",
+        "description": "Categorized technology breakdown across cms, frontend, cloudCdn, analytics, crmChat, payments, marketing, emailInfrastructure, and recruitingAts."
+      },
+      "technologyCount": {
+        "type": "integer",
+        "title": "Tech Count",
+        "description": "Total distinct technologies detected."
+      },
+      "emailProvider": {
+        "type": ["string", "null"],
+        "title": "Email Provider",
+        "description": "Primary corporate email host detected from MX records (e.g., Google Workspace, Microsoft 365, Proofpoint)."
+      },
+      "emailSendingServices": {
+        "type": "array",
+        "title": "Outbound Email Services",
+        "description": "Transactional and marketing email senders detected in SPF/TXT records (e.g., SendGrid, Resend, HubSpot, Klaviyo).",
+        "items": {
+          "type": "string"
+        }
+      },
+      "hasSpf": {
+        "type": "boolean",
+        "title": "Has SPF",
+        "description": "Whether the domain publishes an SPF (v=spf1) TXT record."
+      },
+      "hasDmarc": {
+        "type": "boolean",
+        "title": "Has DMARC",
+        "description": "Whether the domain publishes a DMARC (v=DMARC1) record at _dmarc.<domain>."
+      },
+      "dmarcPolicy": {
+        "type": ["string", "null"],
+        "title": "DMARC Policy",
+        "description": "Parsed DMARC enforcement policy ('reject', 'quarantine', 'none', or null)."
+      },
+      "hasMx": {
+        "type": "boolean",
+        "title": "Has MX",
+        "description": "Whether the domain has active MX records capable of receiving business email."
+      },
+      "sslValid": {
+        "type": "boolean",
+        "title": "SSL Valid",
+        "description": "Whether the domain serves a trusted, non-expired TLS/SSL certificate on port 443."
+      },
+      "sslIssuer": {
+        "type": ["string", "null"],
+        "title": "SSL Issuer",
+        "description": "Certificate Authority issuer name (e.g., Let's Encrypt, DigiCert, Google Trust Services)."
+      },
+      "sslDaysRemaining": {
+        "type": ["integer", "null"],
+        "title": "SSL Days Left",
+        "description": "Days remaining before the TLS/SSL certificate expires."
+      },
+      "securityHeadersScore": {
+        "type": "integer",
+        "title": "Security Headers Score",
+        "description": "0-100 HTTP security headers score across HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy."
+      },
+      "hasPricingPage": {
+        "type": "boolean",
+        "title": "Has Pricing Page",
+        "description": "Whether a live public pricing or plans page was discovered."
+      },
+      "isHiring": {
+        "type": "boolean",
+        "title": "Is Hiring",
+        "description": "Whether an active careers/jobs page or recruiting ATS (Greenhouse, Lever, Ashby, etc.) was detected."
+      },
+      "atsPlatform": {
+        "type": ["string", "null"],
+        "title": "Recruiting ATS",
+        "description": "Detected applicant tracking system if hiring links point to a known ATS."
+      },
+      "publicEmails": {
+        "type": "array",
+        "title": "Public Emails",
+        "description": "Deduplicated public contact emails (e.g., sales@, hello@, security@) filtered against image assets and placeholders.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "socialLinks": {
+        "type": ["object", "null"],
+        "title": "Social Links",
+        "description": "Detected official LinkedIn, X/Twitter, GitHub, and YouTube profile URLs."
+      },
+      "salesReadinessSignals": {
+        "type": "array",
+        "title": "Sales Readiness Signals",
+        "description": "Actionable B2B pitch hooks and buying-intent signals ready for AI SDR agents and CRM sequences.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "error": {
+        "type": ["string", "null"],
+        "title": "Error",
+        "description": "Error description if profiling failed (failed domains are never billed)."
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "B2B Lead Enrichment Overview",
+      "description": "Complete sales lead enrichment table with tech stack, email infrastructure, security posture, buying signals, and public contacts.",
+      "transformation": {
+        "fields": [
+          "domain",
+          "status",
+          "companyName",
+          "detectedTechnologies",
+          "emailProvider",
+          "hasSpf",
+          "hasDmarc",
+          "hasMx",
+          "sslValid",
+          "sslIssuer",
+          "sslDaysRemaining",
+          "securityHeadersScore",
+          "hasPricingPage",
+          "isHiring",
+          "publicEmails",
+          "salesReadinessSignals"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain" },
+          "status": { "label": "Status" },
+          "companyName": { "label": "Company" },
+          "detectedTechnologies": { "label": "Tech Stack" },
+          "emailProvider": { "label": "Email Provider" },
+          "hasSpf": { "label": "SPF" },
+          "hasDmarc": { "label": "DMARC" },
+          "hasMx": { "label": "MX" },
+          "sslValid": { "label": "SSL Valid" },
+          "sslIssuer": { "label": "SSL Issuer" },
+          "sslDaysRemaining": { "label": "SSL Days Left" },
+          "securityHeadersScore": { "label": "Sec Score" },
+          "hasPricingPage": { "label": "Pricing Page" },
+          "isHiring": { "label": "Hiring" },
+          "publicEmails": { "label": "Public Emails" },
+          "salesReadinessSignals": { "label": "SDR Pitch Hooks" }
+        }
+      }
+    },
+    "security_dns": {
+      "title": "DNS, Email Auth & SSL Security",
+      "description": "Deliverability, SPF/DMARC compliance, SSL certificate health, and HTTP security headers audit per domain.",
+      "transformation": {
+        "fields": [
+          "domain",
+          "companyName",
+          "emailProvider",
+          "emailSendingServices",
+          "hasMx",
+          "hasSpf",
+          "hasDmarc",
+          "dmarcPolicy",
+          "sslValid",
+          "sslIssuer",
+          "sslDaysRemaining",
+          "securityHeadersScore"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain" },
+          "companyName": { "label": "Company" },
+          "emailProvider": { "label": "Email Provider" },
+          "emailSendingServices": { "label": "SPF Senders" },
+          "hasMx": { "label": "MX" },
+          "hasSpf": { "label": "SPF" },
+          "hasDmarc": { "label": "DMARC" },
+          "dmarcPolicy": { "label": "DMARC Policy" },
+          "sslValid": { "label": "SSL Valid" },
+          "sslIssuer": { "label": "SSL Issuer" },
+          "sslDaysRemaining": { "label": "SSL Days Left" },
+          "securityHeadersScore": { "label": "Security Score" }
+        }
+      }
+    },
+    "outreach_leads": {
+      "title": "SDR Outreach & Buying Signals",
+      "description": "Actionable outreach view with public emails, social profiles, hiring/pricing signals, and pitch hooks.",
+      "transformation": {
+        "fields": [
+          "domain",
+          "companyName",
+          "publicEmails",
+          "hasPricingPage",
+          "isHiring",
+          "atsPlatform",
+          "socialLinks",
+          "salesReadinessSignals"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain" },
+          "companyName": { "label": "Company" },
+          "publicEmails": { "label": "Public Emails" },
+          "hasPricingPage": { "label": "Pricing Page" },
+          "isHiring": { "label": "Hiring" },
+          "atsPlatform": { "label": "ATS" },
+          "socialLinks": { "label": "Social Links" },
+          "salesReadinessSignals": { "label": "Sales Readiness Signals" }
+        }
+      }
+    }
+  }
+}

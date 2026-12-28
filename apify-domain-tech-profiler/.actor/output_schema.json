@@ -1,0 +1,27 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "B2B Domain Tech Stack & Lead Profiler Outputs",
+  "description": "CRM-ready enriched leads CSV, executive Markdown summary report, run telemetry, and structured Apify Dataset.",
+  "properties": {
+    "enrichedLeadsCsv": {
+      "type": "string",
+      "title": "CRM-Ready Enriched Leads CSV (ENRICHED_LEADS.csv)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/ENRICHED_LEADS.csv"
+    },
+    "executiveSummaryMd": {
+      "type": "string",
+      "title": "Sales Intelligence & Security Summary (OUTPUT_SUMMARY.md)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT_SUMMARY.md"
+    },
+    "runMetricsJson": {
+      "type": "string",
+      "title": "Batch Run & Billing Metrics (RUN_METRICS.json)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_METRICS.json"
+    },
+    "leadsDataset": {
+      "type": "string",
+      "title": "Structured Enriched Leads Dataset (JSON / CSV / Excel)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

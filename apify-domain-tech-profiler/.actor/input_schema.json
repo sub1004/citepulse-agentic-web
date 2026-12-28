@@ -1,0 +1,40 @@
+{
+  "title": "B2B Domain Tech Stack, DNS/SPF/DMARC, SSL & Sales Lead Profiler Input",
+  "description": "Profile 1 to 1,000 B2B prospect domains per run using deterministic HTML, HTTP header, DNS (MX/SPF/DMARC), and TLS/SSL inspection. Extracts 60+ technologies, email infrastructure, security headers score, pricing & hiring signals, public contact emails, social links, and AI SDR pitch hooks. Zero LLM API keys required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Prospect Domains or URLs (1 to 1,000)",
+      "type": "array",
+      "description": "List of B2B company domains or URLs to profile (e.g., 'stripe.com', 'https://linear.app', 'webflow.com'). Automatically normalized and deduplicated up to 1,000 domains per run.",
+      "editor": "stringList",
+      "prefill": [
+        "stripe.com",
+        "linear.app"
+      ],
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+        "type": "string"
+      }
+    },
+    "checkSubpages": {
+      "title": "Inspect /pricing, /contact, /about & /careers Subpages",
+      "type": "boolean",
+      "description": "When enabled (recommended), politely checks up to 4 high-signal subpages (/pricing, /contact, /about, /careers) to verify self-serve pricing, active hiring / ATS platform, and additional public contact emails.",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Parallel Domain Concurrency",
+      "type": "integer",
+      "description": "Number of prospect domains profiled concurrently (1 to 15). Default 6 balances high throughput with low 256 MB RAM usage.",
+      "minimum": 1,
+      "maximum": 15,
+      "default": 6
+    }
+  },
+  "required": [
+    "domains"
+  ]
+}

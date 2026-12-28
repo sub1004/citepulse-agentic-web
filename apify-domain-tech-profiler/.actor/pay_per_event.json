@@ -1,0 +1,21 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "creatorRevenueSharePct": 80,
+  "recommendedStoreEvents": [
+    {
+      "eventName": "domain-profiled",
+      "eventTitle": "B2B Domain Profiled (Tech Stack, DNS, SSL & Sales Signals)",
+      "eventDescription": "Charged per successfully profiled domain ($20 per 1,000 domains). Failed or unreachable domains are $0.",
+      "eventPriceUsd": 0.02,
+      "isPrimaryEvent": true
+    },
+    {
+      "eventName": "actor-start",
+      "eventTitle": "Batch Enrichment Run Start",
+      "eventDescription": "Flat startup fee charged once per batch run.",
+      "eventPriceUsd": 0.005,
+      "isOneTimeEvent": true
+    }
+  ]
+}

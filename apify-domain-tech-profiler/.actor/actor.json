@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-tech-profiler",
+  "title": "B2B Domain Tech Stack, DNS & Lead Profiler | MCP",
+  "description": "Enrich up to 1,000 B2B domains per run: detect 60+ technologies, email provider, SPF/DMARC/MX, SSL expiry, security headers, pricing/hiring signals, public emails & AI SDR pitch hooks. MCP-ready. Pay $0.02 per succeeded domain + $0.005 once per run ($0 on failures). 100 domains cost $2.005.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

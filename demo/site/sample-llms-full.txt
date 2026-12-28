@@ -1,0 +1,59 @@
+# Orbit — Complete Knowledge Base (llms-full.txt)
+
+> Create and share a project calendar with your team. Use a separate calendar for each release and assign a lead to each milestone.
+
+- **Origin:** https://orbit.example
+- **Pages Included:** 3
+- **Estimated Tokens:** ~363
+- **Generated At:** 2026-12-28T01:06:01.551Z
+
+## Table of Contents
+
+- [Orbit Docs | Orbit](https://orbit.example/) — *Product* (~67 tokens)
+- [Create a calendar](https://orbit.example/docs/start) — *Docs & Guides* (~67 tokens)
+- [Export events](https://orbit.example/docs/export) — *Docs & Guides* (~66 tokens)
+
+---
+
+<!-- Page 1/3 -->
+Source: https://orbit.example/
+Section: Product
+
+# Orbit Docs
+
+Create and share a project calendar with your team. Use a separate calendar for each release and assign a lead to each milestone.
+
+## Guides
+
+- [Create a calendar](https://orbit.example/docs/start)
+- [Export events](https://orbit.example/docs/export)
+
+---
+
+<!-- Page 2/3 -->
+Source: https://orbit.example/docs/start
+Section: Docs & Guides
+
+# Create a calendar
+
+Open the project, choose New calendar and select a time zone. Name the calendar and save it before you add release dates.
+
+## Guides
+
+- [Create a calendar](https://orbit.example/docs/start)
+- [Export events](https://orbit.example/docs/export)
+
+---
+
+<!-- Page 3/3 -->
+Source: https://orbit.example/docs/export
+Section: Docs & Guides
+
+# Export events
+
+Select the events you want to share. Choose Export and download a CSV with the event name, start time, end time and owner.
+
+## Guides
+
+- [Create a calendar](https://orbit.example/docs/start)
+- [Export events](https://orbit.example/docs/export)

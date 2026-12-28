@@ -1,0 +1,24 @@
+{
+  "llmsTxt": "# Orbit\n\n> Create and share a project calendar with your team. Use a separate calendar for each release and assign a lead to each milestone.\n\nComplete full-text Markdown documentation corpus available at: [llms-full.txt](https://orbit.example/llms-full.txt)\n\n## Product\n\n- [Orbit Docs | Orbit](https://orbit.example/): Create and share a project calendar with your team. Use a separate calendar for each release and assign a lead to each milestone.\n\n## Docs & Guides\n\n- [Create a calendar](https://orbit.example/docs/start): Open the project, choose New calendar and select a time zone. Name the calendar and save it before you add release dates.\n- [Export events](https://orbit.example/docs/export): Select the events you want to share. Choose Export and download a CSV with the event name, start time, end time and owner.\n",
+  "llmsFullTxt": "# Orbit — Complete Knowledge Base (llms-full.txt)\n\n> Create and share a project calendar with your team. Use a separate calendar for each release and assign a lead to each milestone.\n\n- **Origin:** https://orbit.example\n- **Pages Included:** 3\n- **Estimated Tokens:** ~363\n- **Generated At:** 2026-12-28T01:06:01.551Z\n\n## Table of Contents\n\n- [Orbit Docs | Orbit](https://orbit.example/) — *Product* (~67 tokens)\n- [Create a calendar](https://orbit.example/docs/start) — *Docs & Guides* (~67 tokens)\n- [Export events](https://orbit.example/docs/export) — *Docs & Guides* (~66 tokens)\n\n---\n\n<!-- Page 1/3 -->\nSource: https://orbit.example/\nSection: Product\n\n# Orbit Docs\n\nCreate and share a project calendar with your team. Use a separate calendar for each release and assign a lead to each milestone.\n\n## Guides\n\n- [Create a calendar](https://orbit.example/docs/start)\n- [Export events](https://orbit.example/docs/export)\n\n---\n\n<!-- Page 2/3 -->\nSource: https://orbit.example/docs/start\nSection: Docs & Guides\n\n# Create a calendar\n\nOpen the project, choose New calendar and select a time zone. Name the calendar and save it before you add release dates.\n\n## Guides\n\n- [Create a calendar](https://orbit.example/docs/start)\n- [Export events](https://orbit.example/docs/export)\n\n---\n\n<!-- Page 3/3 -->\nSource: https://orbit.example/docs/export\nSection: Docs & Guides\n\n# Export events\n\nSelect the events you want to share. Choose Export and download a CSV with the event name, start time, end time and owner.\n\n## Guides\n\n- [Create a calendar](https://orbit.example/docs/start)\n- [Export events](https://orbit.example/docs/export)\n",
+  "pages": [
+    {
+      "title": "Orbit Docs | Orbit",
+      "wordCount": 33,
+      "markdown": "# Orbit Docs\n\nCreate and share a project calendar with your team. Use a separate calendar for each release and assign a lead to each milestone.\n\n## Guides\n\n- [Create a calendar](https://orbit.example/docs/start)\n- [Export events](https://orbit.example/docs/export)",
+      "url": "https://orbit.example/"
+    },
+    {
+      "title": "Create a calendar",
+      "wordCount": 33,
+      "markdown": "# Create a calendar\n\nOpen the project, choose New calendar and select a time zone. Name the calendar and save it before you add release dates.\n\n## Guides\n\n- [Create a calendar](https://orbit.example/docs/start)\n- [Export events](https://orbit.example/docs/export)",
+      "url": "https://orbit.example/docs/start"
+    },
+    {
+      "title": "Export events",
+      "wordCount": 33,
+      "markdown": "# Export events\n\nSelect the events you want to share. Choose Export and download a CSV with the event name, start time, end time and owner.\n\n## Guides\n\n- [Create a calendar](https://orbit.example/docs/start)\n- [Export events](https://orbit.example/docs/export)",
+      "url": "https://orbit.example/docs/export"
+    }
+  ]
+}

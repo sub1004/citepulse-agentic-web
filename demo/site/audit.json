@@ -1,0 +1,88 @@
+{
+  "url": "https://orbit.example/",
+  "overallScore": 26,
+  "grade": "F",
+  "blockedSearchBots": [
+    "OAI-SearchBot"
+  ],
+  "topFix": "+9 pts: No Schema.org JSON-LD Markup Found",
+  "pillarScores": {
+    "crawlers": {
+      "score": 15,
+      "maxScore": 25,
+      "title": "AI Crawler Access & Governance"
+    },
+    "schema": {
+      "score": 0,
+      "maxScore": 25,
+      "title": "Schema.org & Entity Graph"
+    },
+    "citability": {
+      "score": 5,
+      "maxScore": 20,
+      "title": "RAG Answer Citability & Facts"
+    },
+    "agent_readability": {
+      "score": 0,
+      "maxScore": 15,
+      "title": "llms.txt & Non-JS Readability"
+    },
+    "metadata": {
+      "score": 6,
+      "maxScore": 15,
+      "title": "Citation Metadata & Freshness"
+    }
+  },
+  "actionRoadmap": [
+    {
+      "pillarId": "schema",
+      "potentialGain": 9,
+      "status": "fail",
+      "fixTarget": "jsonld",
+      "title": "No Schema.org JSON-LD Markup Found",
+      "detail": "Answer engines rely heavily on JSON-LD to disambiguate brand entities, pricing, and FAQs."
+    },
+    {
+      "pillarId": "schema",
+      "potentialGain": 8,
+      "status": "fail",
+      "fixTarget": "jsonld",
+      "title": "Missing Organization / Product Entity Definition",
+      "detail": "Define an Organization or SoftwareApplication node so AI engines classify your brand accurately."
+    },
+    {
+      "pillarId": "schema",
+      "potentialGain": 8,
+      "status": "fail",
+      "fixTarget": "jsonld",
+      "title": "Missing FAQPage & Speakable Answer Schema",
+      "detail": "Adding FAQPage + Speakable JSON-LD provides ready-made Q&A pairs for AI answer synthesis."
+    },
+    {
+      "pillarId": "agent_readability",
+      "potentialGain": 8,
+      "status": "fail",
+      "fixTarget": "capsule",
+      "title": "Client-Side JS Blind Spot Warning (Only 27 words in raw HTML)",
+      "detail": "AI crawlers see an almost empty HTML shell! Pre-render key content via SSR/SSG or static HTML."
+    },
+    {
+      "pillarId": "agent_readability",
+      "potentialGain": 7,
+      "status": "fail",
+      "fixTarget": "llms",
+      "title": "Missing /llms.txt Markdown Map for AI Agents",
+      "detail": "Publish /llms.txt at your domain root so AI agents can read a clean Markdown map of your site."
+    },
+    {
+      "pillarId": "citability",
+      "potentialGain": 6,
+      "status": "fail",
+      "fixTarget": "capsule",
+      "title": "No Direct-Answer Capsules Detected",
+      "detail": "Marketing slogans rarely get cited; embed a concise TL;DR definition & FAQ capsule."
+    }
+  ],
+  "jsonLdTypes": [],
+  "llmsTxtExists": false
+}

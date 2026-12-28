@@ -1,0 +1,76 @@
+{
+  "metadata": {
+    "description": "Review crawler access, explain the Orbit sample and estimate Apify event fees for three CitePulse tools.",
+    "sample_queries": [
+      "Which crawlers would be blocked by the rules in the checker?",
+      "What should I fix first in the example audit?",
+      "Compare the cost of 100 audit URLs with 100 Markdown pages."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 9,
+  "tools": [
+    {
+      "name": "audit_guide",
+      "function": {
+        "description": "Review crawler access, explain the Orbit sample and estimate Apify event fees for three CitePulse tools.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The visitor’s question in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Help visitors understand crawler policy and technical site readiness. For a question about the current rules, call website_read_access each turn and name the affected crawler, decision and line when applicable. State whether the sample or edited text is being checked. For the example report use website_read_example, distinguish it from the current editor, and suggest one change plus a check. For pricing ask cost_analyst, supplying the product and number of successful items. Use only returned evidence. If a tool is unavailable, say so. Never claim you fetched a live URL, improved rankings, guaranteed citations, started a paid run, published edits or handled credentials. Never ask for a key. Respect intentional blocks and distinguish search from training. Keep answers short and in the visitor’s language.",
+      "tools": [
+        "website_read_access",
+        "website_read_example",
+        "cost_analyst"
+      ]
+    },
+    {
+      "name": "cost_analyst",
+      "function": {
+        "description": "Calculate and compare event fees in USD for batches of audits, exported Markdown pages or technology profiles.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The visitor’s question in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Call website_quote_run separately for each product and quantity requested. Return the start or pack fee, successful item fees, and total for one batch per product using the tool results. Describe a quote as an estimate with no run initiated. Never invent prices or extrapolate beyond a batch limit. Return guidance on limits for invalid inputs.",
+      "tools": [
+        "website_quote_run"
+      ]
+    },
+    {
+      "name": "website_read_access",
+      "toolbox": "website_read_access"
+    },
+    {
+      "name": "website_read_example",
+      "toolbox": "website_read_example"
+    },
+    {
+      "name": "website_quote_run",
+      "toolbox": "website_quote_run"
+    }
+  ]
+}

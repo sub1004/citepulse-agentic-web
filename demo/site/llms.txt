@@ -1,0 +1,25 @@
+# CitePulse
+
+> Technical site audits for SEO agencies and website-to-Markdown exports for documentation teams. These independent tools run on Apify.
+
+## Client audits
+
+- [Agency input builder](https://citepulse-tools.companionablebuttercup16.chatgpt.site/#setup): Prepare an input with branding and an optional history ID.
+- [Client report sample](https://citepulse-tools.companionablebuttercup16.chatgpt.site/client-report.pdf): Local test of crawler blocking on a fictional website.
+- [AEO audit on Apify](https://apify.com/melodious_surfline/citepulse-aeo): Check up to 500 URLs. OpenAI web search uses the customer's key and is optional.
+
+## Documentation
+
+- [Markdown sample](https://citepulse-tools.companionablebuttercup16.chatgpt.site/sample-llms-full.txt): Three sample pages exported from a fictional documentation site.
+- [Markdown crawler on Apify](https://apify.com/melodious_surfline/llms-txt-gen): Export llms.txt, llms-full.txt and a per-page ZIP.
+
+## Pricing
+
+- [Event cost calculator](https://citepulse-tools.companionablebuttercup16.chatgpt.site/#estimate): Estimate fees in USD. Optional OpenAI usage is separate.
+
+## Interactive tools
+
+- [Local robots.txt checker](https://citepulse-tools.companionablebuttercup16.chatgpt.site/#check)
+- [Agent manifest](https://citepulse-tools.companionablebuttercup16.chatgpt.site/agent-manifest.json)
+- [Browser agent network](https://citepulse-tools.companionablebuttercup16.chatgpt.site/citepulse.network.json)
+- [Domain profiler](https://apify.com/melodious_surfline/domain-tech-profiler)

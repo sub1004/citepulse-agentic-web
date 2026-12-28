@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://citepulse-tools.companionablebuttercup16.chatgpt.site/sitemap.xml

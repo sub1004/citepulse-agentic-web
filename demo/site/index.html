@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CitePulse | Free robots.txt checker, AI crawler audits and Markdown</title>
+<base href="/">
+<link rel="agent-manifest" href="/agent-manifest.json" type="application/json">
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="demo.js"></script>
+<meta name="description" content="Check crawler access locally, review an example with two browser agents and estimate fees for technical audits, Markdown exports and domain profiles.">
+<link rel="canonical" href="https://citepulse-tools.companionablebuttercup16.chatgpt.site/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://citepulse-tools.companionablebuttercup16.chatgpt.site/">
+<meta property="og:site_name" content="CitePulse">
+<meta property="og:title" content="AEO client reports and Markdown exports | CitePulse">
+<meta property="og:description" content="Preview an audit PDF, prepare your branded report and see what a website export costs before running an Apify Actor.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://citepulse-tools.companionablebuttercup16.chatgpt.site/#website","name":"CitePulse","url":"https://citepulse-tools.companionablebuttercup16.chatgpt.site/"},{"@type":"SoftwareApplication","name":"AEO Audit | Branded PDF & AI Citation Tracker","url":"https://citepulse-tools.companionablebuttercup16.chatgpt.site/#hero","sameAs":["https://apify.com/melodious_surfline/citepulse-aeo"],"applicationCategory":"DeveloperApplication","operatingSystem":"Web","description":"Give SEO clients a branded PDF, a prioritized list of fixes and a change report. Track crawler blocks and competitor gaps across 500 URLs. Optional OpenAI web search checks real citations with your own key. Ten successful URLs cost $0.51 plus any OpenAI usage."},{"@type":"SoftwareApplication","name":"Website to Markdown | llms.txt & llms-full.txt","url":"https://citepulse-tools.companionablebuttercup16.chatgpt.site/#markdown","sameAs":["https://apify.com/melodious_surfline/llms-txt-gen"],"applicationCategory":"DeveloperApplication","operatingSystem":"Web","description":"Convert a docs site into llms.txt, llms-full.txt and a ZIP of individual Markdown pages. Filter by path and crawl up to 200 pages per domain. Pay $0.0008 per converted page plus $0.005 once per successful run. 100 pages cost $0.085."},{"@type":"FAQPage","url":"https://citepulse-tools.companionablebuttercup16.chatgpt.site/#estimate","mainEntity":[{"@type":"Question","name":"What do the samples show?","acceptedAnswer":{"@type":"Answer","text":"We ran both tools on a fictional documentation site and replaced its address with orbit.example. The PDF shows how a change to robots.txt blocked a search crawler. The score describes technical signals. It cannot predict whether an AI system will cite a page."}},{"@type":"Question","name":"Which sites work?","acceptedAnswer":{"@type":"Answer","text":"Use public pages you have permission to process. Both tools read server-delivered HTML. Sign-in screens, JavaScript-only content and bot checks can limit results. Review generated files before publishing."}},{"@type":"Question","name":"What counts as a citation?","acceptedAnswer":{"@type":"Answer","text":"A citation is a link in an OpenAI web search answer that points to the audited domain or its subdomains. A brand name alone counts only as a mention. Failed searches are excluded from the total."}}]}]}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#101e35;font:1rem/1.55 system-ui,sans-serif}main,header,footer{width:min(1120px,90%);margin:auto}header,footer,.row,nav,.brand{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid #d8dfec}.brand{font-size:1.38rem;letter-spacing:-.05em;font-weight:750;gap:8px}nav{gap:26px}a{color:#174bcb;text-underline-offset:4px;font-weight:600}nav a{color:#293c56;text-decoration:none;font-size:.92rem}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.6rem,5.2vw,4.6rem);letter-spacing:-.065em;line-height:1.03;max-width:14em;margin:20px 0}h2{font-size:clamp(1.75rem,3vw,2.55rem);letter-spacing:-.05em;line-height:1.1;margin:12px 0 14px}p{color:#475a73}section{padding:58px 0;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;border-bottom:1px solid #d3ddea}section>div{min-width:0}#hero p{font-size:1.13rem;max-width:29em}.tag{font:700 .8rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.11em;text-transform:uppercase;color:#174bcb}
+button,.btn{font:600 .96rem/1.4 system-ui;color:white;background:#1a50d7;display:inline-flex;justify-content:center;margin:0;padding:13px 19px;text-decoration:none;border:0;cursor:pointer;border-radius:9px}button:hover,.btn:hover{background:#123b9f;text-decoration:none}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px;align-items:center}.outline{background:white;border:1px solid #bdc9dc;color:#16325b}.outline:hover{background:#e6edff}small{font-size:.88rem;display:block;color:#52647c;margin-top:14px}.panel{background:white;padding:clamp(18px,3vw,32px);border:1px solid #dae2ef;border-radius:19px;box-shadow:0 15px 42px #1728470b}.dark{color:#f3f7ff;background:#0e213f;border:0;box-shadow:0 16px 32px #10254722}.dark p,.dark small{color:#c5d3eb}.dark a{color:#a6cdff}.dark .tag{color:#68ebcd}.report{display:flex;gap:22px;align-items:center;margin:26px 0}.score{background:conic-gradient(#60e0c0 26%,#344b6d 0);min-width:102px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.score strong{background:#0e213f;border-radius:50%;width:88%;height:88%;display:grid;place-items:center;font-size:2.1rem}.report b{color:#ffcb86;font-size:1.05rem}.bars>div{display:grid;grid-template-columns:45% 1fr 54px;gap:9px;align-items:center;margin:12px 0;font-size:.9rem}.bars span{text-align:right;font: .88rem monospace}.bars i{height:7px;background:#344b6d;border-radius:4px;overflow:hidden}.bars i:before{content:'';display:block;width:var(--w);height:100%;background:#60e0c0}.dark .row:last-child{border-top:1px solid #324966;padding-top:19px;margin-top:23px;font-size:.9rem}.dark .row small{margin:0}
+pre{font: .9rem/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#eff3fa;border-radius:10px;padding:18px;margin:18px 0}pre b{color:#1647c1}.file{font:600 .89rem monospace;color:#214580}.panel p{font-size:.95rem}label{display:block;font-size:.91rem;font-weight:600;margin:15px 0 7px}input{font:inherit;color:inherit;border:1px solid #b6c5dc;border-radius:8px;width:100%;padding:10px}#amount{font-size:2rem;font-weight:720;letter-spacing:-.04em}.modes{display:flex;gap:4px;background:#eef3fa;border-radius:11px;padding:4px}.modes button{flex:1;color:#3f526c;background:none;padding:10px 5px}.modes [aria-pressed=true]{color:#fff;background:#183b76}.total{border-top:1px solid #dae2ef;margin-top:21px;padding-top:14px}footer{padding:28px 0 45px;font-size:.9rem}footer p{max-width:70ch}#notice{color:#174bcb}details{margin:20px 0}summary{cursor:pointer;font-weight:600}summary+p{margin-top:8px}
+@media(max-width:820px){section{grid-template-columns:1fr;gap:28px;padding:38px 0}#markdown>div:first-child{order:2}nav{gap:12px}#hero p{font-size:1rem}header{gap:9px}h1{max-width:13em}.report{gap:13px}.score{min-width:83px}.bars>div{font-size:.83rem}.actions{gap:10px}.btn,button{font-size:.91rem;padding:12px 14px}}
+table{font-variant-numeric:tabular-nums;width:100%;text-align:right;border-collapse:collapse;margin-top:18px}th,td{padding:10px 2px;border-bottom:1px solid #d8dfec}th:first-child,td:first-child{text-align:left}td:last-child,tfoot{font-weight:700;color:#174bcb}tfoot th{border:none}#case small{max-width:34rem}@media(max-width:450px){table{font-size:.88rem}} </style></head>
+<body><header><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#1a50d7"/><path fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" d="M4 19H11L15 9L21 27L25 17H32"/></svg>CitePulse</div><nav><a href="#check">Free checker</a><a href="#assistant">Ask CitePulse</a><a href="#setup">Client PDF</a><a href="#markdown">Markdown</a><a href="#estimate">Run cost</a></nav></header>
+<main>
+<section id="hero"><div><div class="tag">For SEO teams</div><h1>Track AI crawler access for your clients.</h1><p>Catch crawler blocks across 500 URLs, compare audits and deliver a branded PDF. Add optional OpenAI web search to see which domains get cited.</p>
+<div class="actions"><a class="btn" href="#check">Check robots.txt free</a><a class="btn outline" href="https://apify.com/melodious_surfline/citepulse-aeo?utm_source=citepulse_demo&amp;utm_medium=referral&amp;utm_campaign=launch">Run a full audit on Apify</a></div>
+<small>$0.01 per run + $0.05 per successful URL. PDF and fixes included. OpenAI usage is separate.</small><small><a href="#case">See our own before and after audit</a></small></div>
+<div class="panel dark"><div class="row"><span class="tag">Sample audit</span><span>orbit.example</span></div>
+<div class="report"><div class="score"><strong>26</strong></div><div><b>OAI-SearchBot blocked</b><p>Check whether the block is intentional before editing robots.txt.</p></div></div>
+<div class="bars">
+<div>Crawler access<i style="--w:60%"></i><span>15 / 25</span></div>
+<div>Structured data<i style="--w:0"></i><span>0 / 25</span></div>
+<div>Answer structure<i style="--w:25%"></i><span>5 / 20</span></div>
+<div>Agent readability<i style="--w:0"></i><span>0 / 15</span></div>
+<div>Metadata<i style="--w:40%"></i><span>6 / 15</span></div>
+</div><div class="row"><small><a href="client-report.pdf">View sample PDF</a></small><a href="audit.json" download>Get sample JSON</a></div></div></section>
+<section id="check" aria-labelledby="checker-title">
+<div><div class="tag">Free browser check</div><h2 id="checker-title">Who can read this page?</h2>
+<p>Edit the sample or paste your public robots.txt. Change the path to see which line applies to each crawler.</p>
+<label for="target-path">Page path</label><input id="target-path" value="/docs/start" maxlength="1024" spellcheck="false">
+<div class="row"><label for="policy">robots.txt</label><button id="restore" type="button">Reset example</button></div>
+<textarea id="policy" spellcheck="false" rows="8" maxlength="64000">User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Disallow: /docs/
+
+User-agent: GPTBot
+Disallow: /</textarea>
+<small>The checker runs in this tab and makes no site requests. It compares literal paths, * and a final $. It does not normalize URL encoding.</small>
+</div>
+<div class="panel dark"><span class="tag" id="source">Example rules</span>
+<h3 id="verdict" role="status">Checking rules…</h3>
+<div id="decisions"></div>
+<small id="guidance"></small>
+<div class="actions"><a class="btn" href="#assistant">Ask about the result</a><a href="#setup">Prepare full report</a></div></div>
+</section>
+<section id="assistant" aria-labelledby="assistant-title"><div>
+<div class="tag">Open Agentic Web</div><h2 id="assistant-title">Ask CitePulse</h2>
+<p>The audit guide reads your checker results and the sample report. The cost analyst uses the same prices as the calculator.</p>
+<ol><li>Which crawlers does this path block?</li><li>What should I fix first in the example report?</li><li>Compare 100 audits with 100 Markdown pages.</li></ol>
+<p>Chat uses your AI provider. It can receive your messages, crawler decisions, line numbers, example data and quotes. The tools never send the pasted text or page path, start a paid scan or edit your site.</p>
+<small>Provider fees may apply. Configure a key only on a trusted device. The runtime can save it in your browser. The checker and calculator need no key.</small>
+<small id="assistant-status" role="status">Loading the browser runtime…</small>
+<small><a href="agent-manifest.json">Manifest</a> · <a href="citepulse.network.json">Agent network</a> · <a href="runtime/LICENSE.txt">Runtime license</a></small>
+</div>
+<div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="agents"></div>
+<details><summary>AI model settings</summary><div data-ns-slot="settings"></div></details>
+<div data-ns-slot="chat"></div></div></section>
+<section id="case"><div><div class="tag">Field test · This website</div>
+<h2>What changed between two audits?</h2>
+<p>We audited this page on December 28, 2026, added structured data, a canonical URL, social metadata and a list of steps, then ran the same build again. We also published <a href="/robots.txt">robots.txt</a>, a <a href="/sitemap.xml">sitemap</a> and <a href="/llms.txt">llms.txt</a>.</p>
+<small>The score measures the checks built into this tool. Live search was off. We did not measure traffic, rankings or actual AI citations. Later edits may change the score.</small>
+<div class="actions"><a class="btn outline" href="citepulse-live-audit.pdf">View the recorded audit</a></div>
+<small>We capped the test at $0.06. The single requested page finished successfully.</small></div>
+<div class="panel"><div class="tag">CitePulse · Build 1.0.4</div>
+<table><thead><tr><th>Technical checks</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>Crawler access</td><td>17</td><td>20</td></tr>
+<tr><td>Structured data</td><td>0</td><td>24</td></tr>
+<tr><td>Answer structure</td><td>13</td><td>15</td></tr>
+<tr><td>Agent readability</td><td>8</td><td>15</td></tr>
+<tr><td>Metadata</td><td>8</td><td>12</td></tr>
+</tbody><tfoot><tr><th>Score out of 100</th><th>46</th><th>86</th></tr></tfoot></table>
+</div></section><section id="markdown"><div class="panel"><div class="row"><span class="file">orbit.example/docs/export</span><span class="tag">Markdown</span></div>
+<pre><b># Export events</b>
+
+Select the events you want to share. Choose Export and download a CSV with the event name, start time, end time and owner.
+
+<b>## Guides</b>
+
+- [Create a calendar](https://orbit.example/docs/start)
+- [Export events](https://orbit.example/docs/export)</pre>
+<div class="row"><a href="sample-llms-full.txt" download>Download 3-page sample</a><a href="export.json" download>Get JSON</a></div></div>
+<div><div class="tag">For documentation teams</div><h2>Turn a docs site into Markdown files.</h2><p>Choose which paths to crawl. Get a linked llms.txt index, a combined llms-full.txt and a ZIP with one Markdown file per page for your retrieval pipeline.</p>
+<div class="actions"><a class="btn" href="https://apify.com/melodious_surfline/llms-txt-gen?utm_source=citepulse_demo&amp;utm_medium=referral&amp;utm_campaign=launch">Open exporter on Apify</a><a class="btn outline" href="#estimate" data-mode="export">Estimate cost</a></div>
+<small>$0.005 per successful run + $0.0008 per page. 100 pages cost $0.085.</small></div></section>
+<section id="setup"><div><div class="tag">Agency report</div><h2>Put your name on the audit.</h2><p>Prepare an Apify input with your logo and client name. Use a unique project ID to compare the same page after each release. Leave it blank to skip history.</p>
+<details open><summary>How to run it weekly</summary><ol><li>Copy the input into the Actor’s JSON editor.</li><li>Run it once and save it as a task.</li><li>In <a href="https://console.apify.com/schedules">Apify Schedules</a> select the task, your time zone and Monday at 09:00.</li></ol><p>Each run incurs normal fees.</p></details>
+<details><summary>Check real citations</summary><p>In Apify, switch on live search and enter up to five buyer questions, a competitor and your key in the encrypted OpenAI field. OpenAI bills your account separately. The PDF shows sample results with clickable sources. API results can differ from ChatGPT.</p></details>
+<a href="client-report.pdf">View the two-page sample PDF</a></div>
+<div class="panel"><form id="builder"><h3>Prepare your first audit</h3>
+<label for="page">Public page to audit</label><input type="url" placeholder="https://example.com/" id="page" required maxlength="2000" pattern="https?://.+">
+<label for="agency">Agency name</label><input id="agency" maxlength="64" placeholder="North Studio">
+<label for="client">Client brand</label><input id="client" maxlength="70" placeholder="Orbit Docs">
+<label for="project">Project ID (optional)</label><input id="project" maxlength="80" placeholder="orbit-docs">
+<label for="logo">Logo (optional PNG or JPEG, up to 256 KB)</label><input type="file" id="logo" accept="image/png,image/jpeg">
+<div class="actions"><button type="submit">Copy Apify input</button><a href="https://apify.com/melodious_surfline/citepulse-aeo?utm_source=citepulse_demo&amp;utm_medium=referral&amp;utm_campaign=launch&amp;utm_content=builder">Open audit</a></div>
+<small id="notice" role="status">Prepared locally in your browser. No scan starts here.</small><textarea id="fallback" aria-label="Apify JSON" hidden readonly style="width:100%;height:130px"></textarea></form></div></section><section id="profile"><div><div class="tag">For agency teams</div><h2>Plan the next technical review.</h2>
+<p>Check which platforms a public site uses and see DNS, email configuration and certificate details. Review the evidence before recommending changes.</p>
+<div class="actions"><a class="btn" href="https://apify.com/melodious_surfline/domain-tech-profiler?utm_source=citepulse_demo&amp;utm_medium=referral&amp;utm_campaign=launch">Open profiler on Apify</a><a class="btn outline" href="#estimate" data-mode="profile">Estimate cost</a></div>
+<small>$0.005 per batch plus $0.02 per successful domain.</small></div>
+<div class="panel"><h3>Example input</h3><pre>{
+  "domains": [
+    "example.org",
+    "example.com"
+  ]
+}</pre><p>Replace these with domains you have permission to process. Two successful profiles cost $0.045 in event fees.</p></div></section>
+<section id="estimate"><div><div class="tag">Pay per event</div><h2>Price your first run.</h2><p>Choose your batch size to estimate the event fees in USD. Open the tool in Apify, replace its example URLs with your own and review the spending limit before starting.</p>
+<details open><summary>What do the samples show?</summary><p>We ran both tools on a fictional documentation site and replaced its address with orbit.example. The PDF shows how a change to robots.txt blocked a search crawler. The score describes technical signals. It cannot predict whether an AI system will cite a page.</p></details>
+<details><summary>Which sites work?</summary><p>Use public pages you have permission to process. Both tools read server-delivered HTML. Sign-in screens, JavaScript-only content and bot checks can limit results. Review generated files before publishing.</p></details>
+<details><summary>What counts as a citation?</summary><p>A citation is a link in an OpenAI web search answer that points to the audited domain or its subdomains. A brand name alone counts only as a mention. Failed searches are excluded from the total.</p></details></div>
+<div class="panel"><div class="modes"><button data-mode="audit" aria-pressed="true">AI audit</button><button data-mode="export" aria-pressed="false">Markdown</button><button data-mode="profile" aria-pressed="false">Tech profile</button></div><label for="count" id="unit">Successful URLs (1–500)</label><input type="number" min="1" max="500" step="1" id="count" value="10" required>
+<div class="row total"><span>Estimated fee</span><output for="count" id="amount" aria-live="polite">$0.51</output></div><p id="math">$0.01 + 10 × $0.05</p>
+<div class="actions"><a id="go" class="btn" href="https://apify.com/melodious_surfline/citepulse-aeo">Open audit on Apify</a><a id="pricing" href="https://apify.com/melodious_surfline/citepulse-aeo/pricing">Verify pricing</a></div>
+<small>Estimates exclude optional OpenAI usage. Opening the listing is free.</small></div></section>
+</main><footer><b>CitePulse</b><p>Independent tools on Apify. <a href="https://github.com/sub1004/citepulse-agentic-web">Source code</a> · <a href="https://github.com/cognizant-ai-labs/agentic-web">Cognizant browser runtime</a></p></footer>
+<script>
+const find = id=>document.getElementById(id);
+find('builder').onsubmit=async e=>{
+ e.preventDefault();
+ const out=find('notice'),fallback=find('fallback');
+ fallback.hidden=true;
+ try{
+   const u=new URL(find('page').value);
+   if(!/^https?:$/.test(u.protocol)||u.username||u.password)throw Error('Use a public web URL without credentials.');
+   const data={urls:[u.href],includeFixPack:true,liveSearch:false};
+   for(const [id,field] of [['agency','agencyName'],['client','clientName'],['project','projectId']]){
+     const v=find(id).value.trim(); if(v)data[field]=v;
+   }
+   const f=find('logo').files[0];
+   if(f){
+     if(!['image/png','image/jpeg'].includes(f.type)||f.size>262144)throw Error('Use a PNG or JPEG under 256 KB.');
+     const image=await createImageBitmap(f);
+     const valid=image.width<=1200&&image.height<=1200;image.close();
+     if(!valid)throw Error('Resize the logo to 1200 pixels per side or less.');
+     data.logoBase64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(f)});
+   }
+   const json=JSON.stringify(data,null,2);
+   try{await navigator.clipboard.writeText(json);out.textContent='Copied. Paste into the JSON input on Apify and review before running.'}
+   catch{fallback.value=json;fallback.hidden=false;fallback.select();out.textContent='Copy the selected JSON below and paste it into Apify.'}
+ }catch(err){out.textContent=err.message||'Check your URL and logo.'}
+};</script></body></html>

@@ -1,0 +1,137 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "hostname": {
+        "type": "string",
+        "title": "Domain",
+        "description": "Crawled website hostname."
+      },
+      "rootUrl": {
+        "type": "string",
+        "title": "Root URL",
+        "description": "Resolved canonical starting URL."
+      },
+      "status": {
+        "type": "string",
+        "title": "Status",
+        "description": "Crawl execution status ('succeeded' or 'error')."
+      },
+      "brandName": {
+        "type": ["string", "null"],
+        "title": "Brand Name",
+        "description": "Detected brand or product title used as the H1 in /llms.txt."
+      },
+      "siteSummary": {
+        "type": ["string", "null"],
+        "title": "Site Summary",
+        "description": "Authoritative blockquote summary generated for /llms.txt."
+      },
+      "pagesCrawled": {
+        "type": "integer",
+        "title": "Pages Crawled",
+        "description": "Total unique HTML pages crawled and converted to clean Markdown."
+      },
+      "sitemapUrlsDiscovered": {
+        "type": "integer",
+        "title": "Sitemap URLs Found",
+        "description": "Number of candidate URLs discovered in /sitemap.xml and child sitemaps."
+      },
+      "existingLlmsTxtFound": {
+        "type": "boolean",
+        "title": "Had Existing llms.txt",
+        "description": "Whether the target domain already served a valid non-HTML /llms.txt file."
+      },
+      "totalWords": {
+        "type": "integer",
+        "title": "Total Words",
+        "description": "Total clean Markdown word count extracted across all crawled pages."
+      },
+      "estimatedTokens": {
+        "type": "integer",
+        "title": "Est. LLM Tokens",
+        "description": "Estimated token count (~4 chars/token) of the generated /llms-full.txt corpus."
+      },
+      "sectionCounts": {
+        "type": ["object", "null"],
+        "title": "H2 Section Counts",
+        "description": "Breakdown of categorized pages across Product, Docs, Pricing, Blog, and Optional."
+      },
+      "llmsTxt": {
+        "type": ["string", "null"],
+        "title": "Generated /llms.txt",
+        "description": "Spec-compliant /llms.txt Markdown index with H1, summary blockquote, and categorized H2 sections."
+      },
+      "llmsFullTxt": {
+        "type": ["string", "null"],
+        "title": "Generated /llms-full.txt",
+        "description": "Concatenated full-site clean Markdown knowledge base for RAG, Claude Projects, and Cursor @Docs."
+      },
+      "pages": {
+        "type": "array",
+        "title": "Crawled Pages Index",
+        "description": "Per-page metadata, category classification, token counts, and clean Markdown.",
+        "items": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "llms.txt Domain Summary",
+      "description": "Site-wide crawl metrics, sitemap coverage, token counts, and existing llms.txt status.",
+      "transformation": {
+        "fields": [
+          "hostname",
+          "status",
+          "brandName",
+          "pagesCrawled",
+          "sitemapUrlsDiscovered",
+          "totalWords",
+          "estimatedTokens",
+          "existingLlmsTxtFound",
+          "siteSummary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "hostname": { "label": "Domain" },
+          "status": { "label": "Status" },
+          "brandName": { "label": "Brand" },
+          "pagesCrawled": { "label": "Pages Crawled" },
+          "sitemapUrlsDiscovered": { "label": "Sitemap URLs" },
+          "totalWords": { "label": "Total Words" },
+          "estimatedTokens": { "label": "Est. Tokens" },
+          "existingLlmsTxtFound": { "label": "Existing llms.txt" },
+          "siteSummary": { "label": "Summary" }
+        }
+      }
+    },
+    "markdown_files": {
+      "title": "Generated llms.txt & llms-full.txt",
+      "description": "Direct view of generated /llms.txt and /llms-full.txt Markdown artifacts per domain.",
+      "transformation": {
+        "fields": [
+          "hostname",
+          "pagesCrawled",
+          "estimatedTokens",
+          "llmsTxt",
+          "llmsFullTxt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "hostname": { "label": "Domain" },
+          "pagesCrawled": { "label": "Pages" },
+          "estimatedTokens": { "label": "Tokens" },
+          "llmsTxt": { "label": "/llms.txt" },
+          "llmsFullTxt": { "label": "/llms-full.txt" }
+        }
+      }
+    }
+  }
+}

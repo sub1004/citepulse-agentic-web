@@ -1,0 +1,77 @@
+{
+  "title": "CitePulse Bulk llms.txt & llms-full.txt Site-Wide Crawler & Generator Input",
+  "description": "Crawl 1 to 100 websites via /sitemap.xml + internal navigation links (up to 200 pages per domain) to extract clean Markdown and generate both spec-compliant /llms.txt (categorized H2 index) and /llms-full.txt (complete RAG / Claude Projects / Cursor @Docs Markdown corpus). Zero external LLM API keys required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target Websites or Root URLs (1 to 100)",
+      "type": "array",
+      "description": "List of domains or starting URLs to crawl (e.g., 'https://linear.app', 'stripe.com', 'https://docs.example.com'). Automatically normalized and deduplicated.",
+      "editor": "stringList",
+      "prefill": [
+        "https://linear.app"
+      ],
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxPages": {
+      "title": "Max Pages per Domain",
+      "type": "integer",
+      "description": "Maximum HTML pages to crawl per website across /sitemap.xml and internal navigation links (default 25, max 200). High-signal pages (Homepage, Product, Docs, Pricing) are prioritized automatically.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 25
+    },
+    "concurrency": {
+      "title": "Polite Crawl Concurrency",
+      "type": "integer",
+      "description": "Number of pages fetched concurrently per website (1 to 10). Default 4 balances fast site-wide extraction with polite server load and low 256 MB RAM usage.",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 4
+    },
+    "includeFullTxt": {
+      "title": "Generate /llms-full.txt Knowledge Base",
+      "type": "boolean",
+      "description": "When enabled, generates the complete concatenated clean Markdown corpus (/llms-full.txt) alongside /llms.txt — ready for Claude Projects, Cursor @Docs, ChatGPT Custom GPTs, and RAG vector pipelines.",
+      "default": true
+    },
+    "includeSubdomains": {
+      "title": "Follow Same-Brand Subdomains (e.g. docs.example.com)",
+      "type": "boolean",
+      "description": "When enabled, also crawls discovered subdomains belonging to the same root domain (such as docs.example.com or blog.example.com).",
+      "default": false
+    },
+    "excludeOptionalFromFullTxt": {
+      "title": "Exclude Legal/Optional Pages from llms-full.txt",
+      "type": "boolean",
+      "description": "Keep Privacy Policy, Terms of Service, and Cookie pages listed under '## Optional' in /llms.txt while omitting their boilerplate legal text from /llms-full.txt to save LLM context tokens.",
+      "default": true
+    },
+    "pathIncludePatterns": {
+      "title": "URL Path Include Prefixes (Optional)",
+      "type": "array",
+      "description": "Optional path prefixes/substrings to restrict crawling (e.g., ['/docs', '/guides', '/pricing']). Leave empty to crawl the whole site.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pathExcludePatterns": {
+      "title": "URL Path Exclude Substrings (Optional)",
+      "type": "array",
+      "description": "Optional URL path substrings to skip during crawling (e.g., ['/changelog/', '/tag/', '/archive/']).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}

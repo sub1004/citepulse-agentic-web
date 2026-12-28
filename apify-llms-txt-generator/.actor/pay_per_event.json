@@ -1,0 +1,21 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "creatorRevenueSharePct": 80,
+  "recommendedStoreEvents": [
+    {
+      "eventName": "page-crawled",
+      "eventTitle": "HTML Page Crawled & Converted to Clean Markdown",
+      "eventDescription": "Each HTML page converted to Markdown.",
+      "eventPriceUsd": 0.0008,
+      "isPrimaryEvent": true
+    },
+    {
+      "eventName": "llms-pack-generated",
+      "eventTitle": "Markdown pack generated",
+      "eventDescription": "Once per run with a successful domain export.",
+      "eventPriceUsd": 0.005,
+      "isOneTimeEvent": true
+    }
+  ]
+}

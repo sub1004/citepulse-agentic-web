@@ -1,0 +1,32 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "CitePulse Bulk llms.txt & llms-full.txt Outputs",
+  "description": "Spec-compliant /llms.txt, full-site /llms-full.txt Markdown knowledge base, per-page Markdown ZIP archive, and crawl summary report.",
+  "properties": {
+    "llmsTxt": {
+      "type": "string",
+      "title": "Generated /llms.txt File (LLMS.txt)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/LLMS.txt"
+    },
+    "llmsFullTxt": {
+      "type": "string",
+      "title": "Generated /llms-full.txt Knowledge Base (LLMS_FULL.txt)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/LLMS_FULL.txt"
+    },
+    "llmsBundleZip": {
+      "type": "string",
+      "title": "Deployable Markdown Bundle Archive (LLMS_TXT_BUNDLE.zip)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/LLMS_TXT_BUNDLE.zip"
+    },
+    "executiveSummaryMd": {
+      "type": "string",
+      "title": "Crawl & Token Budget Report (OUTPUT_SUMMARY.md)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT_SUMMARY.md"
+    },
+    "domainPacksDataset": {
+      "type": "string",
+      "title": "Structured Dataset (JSON / CSV / Excel)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

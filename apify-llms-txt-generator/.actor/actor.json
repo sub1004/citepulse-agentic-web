@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "llms-txt-gen",
+  "title": "Website to Markdown | llms.txt & llms-full.txt",
+  "description": "Convert a docs site into llms.txt, llms-full.txt and a ZIP of individual Markdown pages. Filter by path and crawl up to 200 pages per domain. Pay $0.0008 per converted page plus $0.005 once per successful run. 100 pages cost $0.085.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

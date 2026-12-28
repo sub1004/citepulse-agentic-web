@@ -1,0 +1,29 @@
+{
+  "name": "citepulse-llms-txt-generator",
+  "version": "1.0.0",
+  "description": "CitePulse Bulk llms.txt & llms-full.txt Site-Wide Crawler & Markdown Generator — Apify Store Pay-Per-Event Actor",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings src/main.js",
+    "test": "node --no-warnings --test test/llms-generator.test.js"
+  },
+  "keywords": [
+    "apify-actor",
+    "llms-txt",
+    "llms-full-txt",
+    "website-to-markdown",
+    "rag-crawler",
+    "aeo",
+    "geo",
+    "ai-documentation",
+    "mcp-tool"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "apify": "^3.2.6",
+    "node-html-parser": "^9.0.23"
+  }
+}

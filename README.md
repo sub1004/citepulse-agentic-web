@@ -11,6 +11,14 @@ CitePulse helps a website owner answer a practical question. Can a crawler read 
 3. In [Ask CitePulse](https://citepulse-tools.companionablebuttercup16.chatgpt.site/#assistant), configure your preferred provider and ask “Which crawlers does this path block?” Then ask “Compare 100 audits with 100 Markdown pages.” The assistant uses your provider credentials, which the browser can store. Provider charges may apply. Enter credentials only in the runtime settings on a trusted device.
 4. Without a key, use the checker, [sample PDF](https://citepulse-tools.companionablebuttercup16.chatgpt.site/client-report.pdf), [cost calculator](https://citepulse-tools.companionablebuttercup16.chatgpt.site/#estimate) and input builder. None of these controls starts a paid job.
 
+[![The free checker identifies the two rules that block OAI-SearchBot and GPTBot on /docs/start.](docs/crawler-check.png)](https://citepulse-tools.companionablebuttercup16.chatgpt.site/#check)
+
+## Prepare a client report
+
+[Preview the sample PDF](https://citepulse-tools.companionablebuttercup16.chatgpt.site/client-report.pdf) or [build an input for your own page](https://citepulse-tools.companionablebuttercup16.chatgpt.site/#setup). Both are free. The input builder runs in your browser and leaves the decision to start a job to you.
+
+For a full audit, open [CitePulse on Apify](https://apify.com/melodious_surfline/citepulse-aeo?utm_source=github&utm_medium=referral&utm_campaign=citepulse&utm_content=readme), paste the input for a page you manage and review the spending limit. One successful URL in one run costs **$0.06 in event fees** with live search off. Download `CLIENT_REPORT.pdf` after the run. Reuse the same project ID and URL after an edit to see what changed in `CHANGES.json`.
+
 ## Open Agentic Web implementation
 
 The [manifest](demo/site/agent-manifest.json) points to a [resolved Neuro SAN graph](demo/site/citepulse.network.json). A [browser runtime](demo/site/runtime/) runs the front agent `audit_guide` and delegates price calculations to `cost_analyst`. The [three site actions](demo/site/site-actions.js) are read-only.
